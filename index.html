@@ -1716,7 +1716,7 @@ const PV2LIVE={received:"new",screen:"screen",iv:"interview",offer:"offer",hired
  const ord=["received","screen","reach","iv","noshow","offer","pioneer","hired","no","future"];const T2={};ord.forEach(k=>{if(TPL[k])T2[k]=TPL[k]});Object.keys(TPL).forEach(k=>{if(!T2[k])T2[k]=TPL[k]});Object.keys(TPL).forEach(k=>delete TPL[k]);Object.assign(TPL,T2);
  Object.entries(PV2LIVE).forEach(([k,lk])=>{const set=k.startsWith("st_")?STPL:TPL;const x=set[k];const d=LIVE.DEFAULT_TPL[lk],m=LIVE.DEFAULT_SMS[lk];if(!x||!d)return;
   ["en","es"].forEach(l=>{if(d[l])x[l]={s:d[l].s,b:d[l].b,t:(m&&m[l])||x[l].t||""}})})})();
-function liveVals(c,lang,k){const lk=PV2LIVE[k];const r=(PVX.raw||{})[c.id];if(!lk||!r)return null;const j=job(c.job);try{return LIVE.tokenValues({...r,id:c.id,store:r.store||c.store||(j?j.store:"")||"",hireFor:r.hireFor||(j?j.title:"")},lang,lk)}catch(e){console.error(e);return null}}
+function liveVals(c,lang,k){const lk=PV2LIVE[k];const r=(PVX.raw||{})[c.id];if(!lk||!r)return null;const j=job(c.job);const to=c.timeOpts?{kind:c.timeOpts.kind==="iv"?"interview":c.timeOpts.kind,a:c.timeOpts.a||"",b:c.timeOpts.b||""}:null;try{return LIVE.tokenValues({...r,id:c.id,store:r.store||c.store||(j?j.store:"")||"",hireFor:r.hireFor||(j?j.title:""),timeOpts:to,interviewDate:c.ivRaw||r.interviewDate},lang,lk)}catch(e){console.error(e);return null}}
 
 
 function fromT24(v){const m=String(v||"").match(/^(\d{1,2}):(\d{2})/);if(!m)return "";let h=+m[1];const ap=h<12?"a":"p";h=h%12||12;return h+":"+m[2]+ap}
