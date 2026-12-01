@@ -387,8 +387,8 @@ const NAMES=["Sofía Ramírez","Daniel Cruz","Valeria Soto","Marco Luján","Ana 
 function mk(i,o){return Object.assign({id:"c"+i,name:NAMES[i],phone:"(915) 555-01"+String(10+i),email:NAMES[i].toLowerCase().split(" ")[0].normalize("NFD").replace(/[̀-ͯ]/g,"")+"@example.com",job:null,ago:i%7,src:["Careers page","Indeed","Store QR","Referral","Walk-in"][i%5],days:[1,1,1,1,1,1,1],shift:"any",type:"Either",start:"Right away",exp:"Cashier · 1 yr",fh:0,tabc:0,stage:"new",dec:null,notes:[],log:[],pref:null},o)}
 const SENDER="Miguel Piña",SENDER_PH="(915) 538-8942";
 const TPL={
- screen:{label:"New · phone screen invite",en:{s:"Your application at Vista Markets",b:"Hi {first},\n\nThanks for applying to Vista Markets for {job}. I'd like to set up a quick 10-minute phone call to get to know you.\n\nWhat day and time work best for you this week? You can reply here or call or text me at {sender_phone}.\n\nThank you,\n{sender}\nVista Markets hiring office",t:"Hi {first}, this is {sender} from Vista Markets. Thanks for applying for {job}! Do you have 10 minutes for a quick call this week? Reply with a good time."},
-  es:{s:"Su solicitud en Vista Markets",b:"Hola {first},\n\nGracias por aplicar a Vista Markets para {job}. Me gustaría hacer una llamada rápida de 10 minutos para conocerle.\n\n¿Qué día y hora le funcionan esta semana? Puede responder aquí o llamarme o mandarme mensaje al {sender_phone}.\n\nGracias,\n{sender}\nOficina de contratación, Vista Markets",t:"Hola {first}, soy {sender} de Vista Markets. ¡Gracias por aplicar para {job}! ¿Tiene 10 minutos para una llamada rápida esta semana? Responda con un buen horario."}},
+ screen:{label:"New · phone screen invite",en:{s:"Your application at Vista Markets",b:"Hi {first},\n\nThanks for applying to Vista Markets for {job}. I'd like to set up a quick 10-minute phone call to get to know you.\n\nWhat day and time work best for you this week? You can reply here or call or text me at {sender_phone}.\n\nThank you,",t:"Hi {first}, this is {sender} from Vista Markets. Thanks for applying for {job}! Do you have 10 minutes for a quick call this week? Reply with a good time."},
+  es:{s:"Su solicitud en Vista Markets",b:"Hola {first},\n\nGracias por aplicar a Vista Markets para {job}. Me gustaría hacer una llamada rápida de 10 minutos para conocerle.\n\n¿Qué día y hora le funcionan esta semana? Puede responder aquí o llamarme o mandarme mensaje al {sender_phone}.\n\nGracias,",t:"Hola {first}, soy {sender} de Vista Markets. ¡Gracias por aplicar para {job}! ¿Tiene 10 minutos para una llamada rápida esta semana? Responda con un buen horario."}},
  reach:{label:"Couldn't reach you",en:{s:"We tried to reach you · Vista Markets",b:"Hi {first},\n\nI tried calling about your application for {job} but couldn't reach you. Please call or text me back at {sender_phone} when you can.\n\nThank you,\n{sender}",t:"Hi {first}, it's {sender} from Vista Markets. I tried calling about your application for {job}. Please call or text me back at {sender_phone}."},
   es:{s:"Intentamos comunicarnos · Vista Markets",b:"Hola {first},\n\nLe llamé sobre su solicitud para {job} pero no pude comunicarme. Por favor llámeme o mándeme mensaje al {sender_phone} cuando pueda.\n\nGracias,\n{sender}",t:"Hola {first}, soy {sender} de Vista Markets. Le llamé sobre su solicitud para {job}. Por favor llámeme o mándeme mensaje al {sender_phone}."}},
  iv:{label:"Interview confirmation",en:{s:"Interview confirmed · {when}",b:"Hi {first},\n\nYour interview for {job} is set for {when} at our {store} store ({address}).\n\nPlease bring a photo ID and ask for the store manager when you arrive. If you need to change the time, call or text me at {sender_phone}.\n\nSee you then,\n{sender}",t:"Hi {first}, your Vista Markets interview for {job} is {when} at our {store} store ({address}). Bring a photo ID. Need to change it? Text {sender_phone}."},
@@ -405,8 +405,8 @@ const TPL={
   es:{s:"Una nueva vacante en Vista Markets",b:"Hola {first},\n\nUsted aplicó con nosotros antes y tenemos una nueva vacante de {job} en {store}. ¿Todavía le interesa? Responda aquí o llámeme o mándeme mensaje al {sender_phone}.\n\n{sender}",t:"Hola {first}, soy {sender} de Vista Markets. Tenemos una nueva vacante de {job} en {store}. ¿Todavía le interesa? Responda aquí."}}};
 TPL.pioneer={label:"★ Pioneer offer (Eastlake)",en:{s:"Welcome to the Eastlake opening team · Vista Markets",b:"Hi {first},\n\nCongratulations! You're joining Vista Markets as one of our Eastlake Pioneers, the team that will open our new Eastlake store.\n\nHere's the plan:\n• Training: you'll start at our {store} store ({address}) as {job}, learning how we work with an experienced team.\n• Move: on {move_date} you'll move to Eastlake ({pioneer_dept}) to help set up and get ready for opening day.\n\nYour onboarding steps and first-day details will come in a separate email. If you have any questions, call or text me at {sender_phone}.\n\nWe're excited to have you on the opening team!\n{sender}",t:"Congrats {first}! You're one of our Eastlake Pioneers, the team opening our new Eastlake store. You'll train at {store} as {job}, then move to Eastlake on {move_date}. Check your email for details. – {sender}"},
  es:{s:"Bienvenido(a) al equipo de apertura de Eastlake · Vista Markets",b:"Hola {first},\n\n¡Felicidades! Se une a Vista Markets como parte de nuestros Pioneros de Eastlake, el equipo que abrirá nuestra nueva tienda Eastlake.\n\nEste es el plan:\n• Capacitación: empezará en nuestra tienda {store} ({address}) como {job}, aprendiendo cómo trabajamos con un equipo con experiencia.\n• Cambio: el {move_date} pasará a Eastlake ({pioneer_dept}) para ayudar a preparar todo para el día de la apertura.\n\nLos pasos de registro y los detalles de su primer día llegarán en otro correo. Si tiene preguntas, llámeme o mándeme un mensaje al {sender_phone}.\n\n¡Nos da mucho gusto tenerle en el equipo de apertura!\n{sender}",t:"¡Felicidades {first}! Usted es parte de nuestros Pioneros de Eastlake, el equipo que abrirá nuestra nueva tienda Eastlake. Se capacitará en {store} como {job} y luego pasará a Eastlake el {move_date}. Revise su correo para más detalles. – {sender}"}};
-TPL.screen={label:"New · phone screen invite",en:{s:"Your application at Vista Markets",b:"Hi {first},\n\nThanks for applying to Vista Markets for {job}. I'd like to set up a quick 10-minute phone call to get to know you.\n\n{time_line}\n\nThank you,\n{sender}\nVista Markets hiring office",t:"Hi {first}, this is {sender} from Vista Markets. Thanks for applying for {job}! Do you have 10 minutes for a quick call {call_when}? {reply_hint}"},
- es:{s:"Su solicitud en Vista Markets",b:"Hola {first},\n\nGracias por aplicar a Vista Markets para {job}. Me gustaría hacer una llamada rápida de 10 minutos para conocerle.\n\n{time_line}\n\nGracias,\n{sender}\nOficina de contratación, Vista Markets",t:"Hola {first}, soy {sender} de Vista Markets. ¡Gracias por aplicar para {job}! ¿Tiene 10 minutos para una llamada rápida {call_when}? {reply_hint}"}};
+TPL.screen={label:"New · phone screen invite",en:{s:"Your application at Vista Markets",b:"Hi {first},\n\nThanks for applying to Vista Markets for {job}. I'd like to set up a quick 10-minute phone call to get to know you.\n\n{time_line}\n\nThank you,",t:"Hi {first}, this is {sender} from Vista Markets. Thanks for applying for {job}! Do you have 10 minutes for a quick call {call_when}? {reply_hint}"},
+ es:{s:"Su solicitud en Vista Markets",b:"Hola {first},\n\nGracias por aplicar a Vista Markets para {job}. Me gustaría hacer una llamada rápida de 10 minutos para conocerle.\n\n{time_line}\n\nGracias,",t:"Hola {first}, soy {sender} de Vista Markets. ¡Gracias por aplicar para {job}! ¿Tiene 10 minutos para una llamada rápida {call_when}? {reply_hint}"}};
 TPL.iv={label:"Interview invite / confirmation",en:{s:"Interview at Vista Markets · {job}",b:"Hi {first},\n\nWe'd like to meet you for {job} at our {store} store ({address}).\n\n{when_line}\n\nPlease bring a photo ID and ask for the store manager when you arrive. If you need to change the time, call or text me at {sender_phone}.\n\nSee you soon,\n{sender}",t:"Hi {first}, Vista Markets would like to interview you for {job} at our {store} store ({address}) {when_choice}. {reply_hint} Bring a photo ID. Questions? Text {sender_phone}."},
  es:{s:"Entrevista en Vista Markets · {job}",b:"Hola {first},\n\nNos gustaría conocerle para el puesto de {job} en nuestra tienda {store} ({address}).\n\n{when_line}\n\nTraiga una identificación con foto y pregunte por el gerente al llegar. Si necesita cambiar el horario, llámeme o mándeme mensaje al {sender_phone}.\n\nNos vemos pronto,\n{sender}",t:"Hola {first}, Vista Markets quiere entrevistarle para {job} en la tienda {store} ({address}) {when_choice}. {reply_hint} Traiga identificación con foto. ¿Preguntas? Mensaje al {sender_phone}."}};
 const STPL={
@@ -432,7 +432,7 @@ function fillM(t,v){let miss=[];let out=t.replace(/\{(\w+)\}/g,(m,k)=>{if(v[k])r
 function defaultK(c,who){if(who!=="store"&&c.pioneer&&["offer","onboard"].includes(c.stage))return "pioneer";if(who==="store")return c.stage==="starting"?"st_firstday":["onboard","ready"].includes(c.stage)?"st_onboarded":"st_candidate";return({new:"screen",review:"screen",screen:"iv",store:"iv",interview:"iv",offer:"offer",onboard:"offer",ready:"hired",starting:"hired",hired:"hired",out:"no",future:"future"})[c.stage]||"screen"}
 function tplModal(cid,k,who){const c=cand(cid);who=who||(k&&k.startsWith("st_")?"store":"app");S.msg={cid,who,k:k||defaultK(c,who),lang:S.msg&&S.msg.cid===cid?S.msg.lang:(c.lang||"en"),mailer:(S.msg&&S.msg.mailer)||"outlook"};msgRender()}
 function msgRender(){const M=S.msg,c=cand(M.cid);const set=M.who==="store"?STPL:TPL;if(!set[M.k])M.k=defaultK(c,M.who);const T=tplGet(M.k,M.lang),v=tokens(c,M.lang,M.k);const lv=liveVals(c,M.lang,M.k);if(lv)Object.assign(v,lv);{const f=c.first||c.req||{};const es=M.lang==="es";if(!v.offer_start&&f.date)v.offer_start=new Date(f.date+"T12:00").toLocaleDateString(es?"es-MX":"en-US",{weekday:"long",month:"long",day:"numeric"});if(!v.start_time&&f.time)v.start_time=new Date("2000-01-01T"+to24(f.time)).toLocaleTimeString(es?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"})}
- const S1=fillM(T.s,v),B1=fillM(T.b,v),X1=fillM(T.t,v);if(M.who!=="store"&&typeof JD_ADD!=="undefined"&&JD_ADD.includes(M.k)){B1.out=jdIns(B1.out,c,M.lang,"email");X1.out=jdIns(X1.out,c,M.lang,"text")}const st=storeOf(c),si=sInfo(st);
+ const S1=fillM(T.s,v),B1=fillM(T.b,v),X1=fillM(T.t,v);if(M.who!=="store"&&typeof JD_ADD!=="undefined"&&JD_ADD.includes(M.k)){B1.out=jdIns(B1.out,c,M.lang,"email");X1.out=jdIns(X1.out,c,M.lang,"text")}B1.out=noSig(B1.out);const st=storeOf(c),si=sInfo(st);
  const to=M.who==="store"?[si.email,...(M.k==="st_firstday"&&c.email?[c.email]:[])].filter(Boolean).join(","):c.email;
  const cell=M.who==="store"?si.cell:c.phone;
  const miss=[...new Set([...S1.miss,...B1.miss,...X1.miss])];const blocked=miss.length>0||(M.who==="store"&&!st);
@@ -1363,9 +1363,7 @@ Here's the plan:
 
 Your onboarding steps and first-day details will come in a separate email. If you have any questions, call or text me at {sender_phone}.
 
-We're excited to have you on the opening team!
-{sender_name}
-Vista Markets`},
+We're excited to have you on the opening team!`},
   es:{s:"Bienvenido(a) al equipo de apertura de Eastlake – Vista Markets",b:`Hola {first_name},
 
 ¡Felicidades! Se une a Vista Markets como parte de nuestros Pioneros de Eastlake, el equipo que abrirá nuestra nueva tienda Eastlake.
@@ -1376,9 +1374,7 @@ Este es el plan:
 
 Los pasos de registro y los detalles de su primer día llegarán en otro correo. Si tiene preguntas, llámeme o mándeme un mensaje al {sender_phone}.
 
-¡Nos da mucho gusto tenerle en el equipo de apertura!
-{sender_name}
-Vista Markets`}},
+¡Nos da mucho gusto tenerle en el equipo de apertura!`}},
  st_candidate:{en:{s:"Candidate for {store}: {name} – interview {interview_time}",b:`Hi {manager_first},
 
 We have a candidate for {store_name} and set up an in-person interview with you.
@@ -1400,10 +1396,7 @@ After the interview, please reply to this email:
 • Want to hire them? Reply with the position and their preferred start date. We'll send {first_name} the job offer with next steps: onboarding with T&T Staff Management, plus the Food Handler card and TABC if the position needs it. We'll email you when onboarding is done so you can confirm the start date.
 • Not a fit, or they didn't show up? Reply and let us know, and we'll close it out.
 
-Thank you,
-{sender_name}
-Vista Markets
-{sender_phone}`},
+Thank you,`},
   es:{s:"Candidato para {store}: {name} – entrevista {interview_time}",b:`Hola {manager_first},
 
 Tenemos un candidato para {store_name} y le programamos una entrevista en persona con usted.
@@ -1425,10 +1418,7 @@ Después de la entrevista, por favor responda a este correo:
 • ¿Lo quiere contratar? Responda con el puesto y la fecha de inicio preferida. Le enviaremos a {first_name} la oferta de trabajo con los siguientes pasos: el registro con T&T Staff Management, y la tarjeta de Manejo de Alimentos y TABC si el puesto lo requiere. Le avisaremos cuando termine el registro para que confirme la fecha de inicio.
 • ¿No es adecuado o no se presentó? Responda y avísenos, y cerraremos su solicitud.
 
-Gracias,
-{sender_name}
-Vista Markets
-{sender_phone}`}},
+Gracias,`}},
  st_onboarded:{en:{s:"{name} finished onboarding – please confirm start date",b:`Hi {manager_first},
 
 Good news: {name} completed onboarding with T&T Staff Management and is ready to start at {store_name} as {position}.
@@ -1442,10 +1432,7 @@ Planned start
 
 Please reply to confirm this start date and time, or send a different one that works for your schedule. Once you confirm, we'll send one email to {first_name} and you with all the first-day details.
 
-Thank you,
-{sender_name}
-Vista Markets
-{sender_phone}`},
+Thank you,`},
   es:{s:"{name} terminó su registro – por favor confirme la fecha de inicio",b:`Hola {manager_first},
 
 Buenas noticias: {name} terminó su registro con T&T Staff Management y está listo(a) para empezar en {store_name} como {position}.
@@ -1459,10 +1446,7 @@ Inicio planeado
 
 Por favor responda para confirmar esta fecha y hora, o mándenos otra que le funcione mejor. En cuanto confirme, le enviaremos un solo correo a {first_name} y a usted con todos los detalles del primer día.
 
-Gracias,
-{sender_name}
-Vista Markets
-{sender_phone}`}},
+Gracias,`}},
  st_firstday:{en:{s:"Welcome to {store_name}, {first_name}! First day {offer_start}",b:`Hi {first_name} and {manager_first},
 
 {first_name}, welcome to the Vista Markets team! I'm including {store_manager}, your manager at {store_name}, so everyone has the same details.
@@ -1487,9 +1471,7 @@ Hairnets and gloves are provided in each department.
 
 Questions before then? Call or text me at {sender_phone}.
 
-Welcome aboard!
-{sender_name}
-Vista Markets`},
+Welcome aboard!`},
   es:{s:"¡Bienvenido(a) a {store_name}, {first_name}! Primer día {offer_start}",b:`Hola {first_name} y {manager_first},
 
 {first_name}, ¡bienvenido(a) al equipo de Vista Markets! Incluyo a {store_manager}, su gerente en {store_name}, para que todos tengamos la misma información.
@@ -1514,47 +1496,35 @@ En cada departamento se proporcionan redecillas y guantes.
 
 ¿Preguntas antes de esa fecha? Llámeme o mándeme mensaje al {sender_phone}.
 
-¡Bienvenido(a)!
-{sender_name}
-Vista Markets`}},
+¡Bienvenido(a)!`}},
  new:{en:{s:"We received your application – Vista Markets",b:`Hi {first_name},
 
 Thank you for applying to Vista Markets! We received your application for {position} at {store_name}.
 
 Our team is reviewing it now. If your experience is a good fit, we'll call you at {phone} within the next few days to set up a quick phone screen.
 
-Thank you,
-{sender_name}
-Vista Markets
-{sender_phone}`},
+Thank you,`},
   es:{s:"Recibimos su solicitud – Vista Markets",b:`Hola {first_name},
 
 ¡Gracias por aplicar a Vista Markets! Recibimos su solicitud para {position} en {store_name}.
 
 Nuestro equipo la está revisando. Si su experiencia es una buena opción, le llamaremos al {phone} en los próximos días para una breve entrevista por teléfono.
 
-Gracias,
-{sender_name}
-Vista Markets
-{sender_phone}`}},
+Gracias,`}},
  screen:{en:{s:"Quick phone call about your Vista Markets application",b:`Hi {first_name},
 
 Thanks again for applying to Vista Markets. I'd like to set up a short phone call (about 10 minutes) to learn more about you and talk about openings at {store_name}.
 
 {time_line}
 
-Talk soon,
-{sender_name}
-Vista Markets`},
+Talk soon,`},
   es:{s:"Llamada breve sobre su solicitud en Vista Markets",b:`Hola {first_name},
 
 Gracias otra vez por aplicar a Vista Markets. Me gustaría hacerle una llamada corta (unos 10 minutos) para conocerle mejor y hablar de las vacantes en {store_name}.
 
 {time_line}
 
-Saludos,
-{sender_name}
-Vista Markets`}},
+Saludos,`}},
  interview:{en:{s:"Interview invitation – {store_name}",b:`Hi {first_name},
 
 We'd like to invite you to an in-person interview for the {position} position at {store_name}.
@@ -1565,9 +1535,7 @@ Ask for: {ask_for}
 
 The interview takes about 20–30 minutes. If you need to reschedule, call or text me at {sender_phone}.
 
-See you then,
-{sender_name}
-Vista Markets`},
+See you then,`},
   es:{s:"Invitación a entrevista – {store_name}",b:`Hola {first_name},
 
 Le invitamos a una entrevista en persona para el puesto de {position} en {store_name}.
@@ -1578,9 +1546,7 @@ Pregunte por: {ask_for}
 
 La entrevista dura unos 20–30 minutos. Si necesita cambiar la cita, llámeme o mándeme un mensaje al {sender_phone}.
 
-Nos vemos,
-{sender_name}
-Vista Markets`}},
+Nos vemos,`}},
  offer:{en:{s:"Job offer – {position} at {store_name}",b:`Hi {first_name},
 
 Congratulations! We're happy to offer you the {position} position at {store_name}.
@@ -1608,9 +1574,7 @@ Once all steps are done, bring a copy of your cards to the store and send me a c
 
 Please reply to accept by {respond_by}, or call me at {sender_phone} with any questions.
 
-Welcome aboard!
-{sender_name}
-Vista Markets`},
+Welcome aboard!`},
   es:{s:"Oferta de trabajo – {position} en {store_name}",b:`Hola {first_name},
 
 ¡Felicidades! Nos da gusto ofrecerle el puesto de {position} en {store_name}.
@@ -1638,9 +1602,7 @@ Cuando termine todos los pasos, lleve una copia de sus tarjetas a la tienda y m�
 
 Por favor responda para aceptar antes del {respond_by}, o llámeme al {sender_phone} si tiene preguntas.
 
-¡Bienvenido(a) al equipo!
-{sender_name}
-Vista Markets`}},
+¡Bienvenido(a) al equipo!`}},
  hired:{en:{s:"Your first day at {store_name}",b:`Hi {first_name},
 
 You're all set! Here are your first-day details:
@@ -1662,9 +1624,7 @@ Hairnets and gloves are provided in each department.
 
 Questions before then? Call or text me at {sender_phone}.
 
-We're glad to have you on the team!
-{sender_name}
-Vista Markets`},
+We're glad to have you on the team!`},
   es:{s:"Su primer día en {store_name}",b:`Hola {first_name},
 
 ¡Todo listo! Estos son los detalles de su primer día:
@@ -1686,63 +1646,49 @@ Las redecillas y los guantes se proporcionan en cada departamento.
 
 ¿Preguntas antes de ese día? Llámeme o mándeme un mensaje al {sender_phone}.
 
-¡Nos da gusto tenerle en el equipo!
-{sender_name}
-Vista Markets`}},
+¡Nos da gusto tenerle en el equipo!`}},
  future:{en:{s:"Staying in touch – Vista Markets",b:`Hi {first_name},
 
 Thank you for your interest in Vista Markets and for taking the time to talk with us. We don't have the right opening for you at the moment, but we were glad to meet you and would like to keep your application on file.
 
 When a position that fits you opens up, we'll reach out first. You're also welcome to check in with us any time at {sender_phone}.
 
-Thank you,
-{sender_name}
-Vista Markets`},
+Thank you,`},
   es:{s:"Seguimos en contacto – Vista Markets",b:`Hola {first_name},
 
 Gracias por su interés en Vista Markets y por tomarse el tiempo de hablar con nosotros. Por el momento no tenemos la vacante adecuada para usted, pero nos dio gusto conocerle y nos gustaría guardar su solicitud.
 
 Cuando se abra un puesto que le quede bien, le contactaremos primero. También puede comunicarse con nosotros cuando guste al {sender_phone}.
 
-Gracias,
-{sender_name}
-Vista Markets`}},
+Gracias,`}},
  declined:{en:{s:"Your application with Vista Markets",b:`Hi {first_name},
 
 Thank you for your interest in Vista Markets and for the time you spent applying. After reviewing our current openings, we won't be moving forward with your application at this time.
 
 We'll keep your information on file, and you're welcome to apply again in the future at vistasupermarkets.net/application.
 
-We wish you the best,
-{sender_name}
-Vista Markets`},
+We wish you the best,`},
   es:{s:"Su solicitud en Vista Markets",b:`Hola {first_name},
 
 Gracias por su interés en Vista Markets y por el tiempo que dedicó a su solicitud. Después de revisar nuestras vacantes actuales, no continuaremos con su solicitud en este momento.
 
 Guardaremos su información, y puede volver a aplicar en el futuro en vistasupermarkets.net/application.
 
-Le deseamos lo mejor,
-{sender_name}
-Vista Markets`}},
+Le deseamos lo mejor,`}},
  noshow:{en:{s:"Following up on your Vista Markets application",b:`Hi {first_name},
 
 We tried to reach you about your application for {position} at {store_name} but weren't able to connect.
 
 If you're still interested, please call me at {sender_phone} or reply to this email this week and we'll get you scheduled.
 
-Thank you,
-{sender_name}
-Vista Markets`},
+Thank you,`},
   es:{s:"Seguimiento a su solicitud en Vista Markets",b:`Hola {first_name},
 
 Intentamos comunicarnos con usted sobre su solicitud para {position} en {store_name}, pero no logramos contactarle.
 
 Si todavía le interesa, por favor llámeme al {sender_phone} o responda a este correo esta semana y le programamos una cita.
 
-Gracias,
-{sender_name}
-Vista Markets`}}
+Gracias,`}}
 };
 const DEFAULT_SMS={
  pioneer:{en:"Congrats {first_name}! You're one of our Eastlake Pioneers, the team opening our new Eastlake store. You'll train at {store_name} as {position}, then move to Eastlake on {move_date}. Check your email for details. – {sender_name}",
@@ -1983,7 +1929,7 @@ function dockFill(c,k,lang){const T=tplGet(k,lang),v=tokens(c,lang,k);const lv=l
  const f=c.first||c.req||{},es=lang==="es";if(!v.offer_start&&f.date)v.offer_start=new Date(f.date+"T12:00").toLocaleDateString(es?"es-MX":"en-US",{weekday:"long",month:"long",day:"numeric"});if(!v.start_time&&f.time)v.start_time=new Date("2000-01-01T"+to24(f.time)).toLocaleTimeString(es?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
  return{s:fillM(T.s,v),b:fillM(T.b,v),t:fillM(T.t,v)}}
 function dockOpen(cid){const c=cand(cid);if(!c)return;if(!S.dock||S.dock.cid!==cid)S.dock={cid,min:false,lang:c.lang||"en",k:null,mode:c.phone&&digits(c.phone).length>=10?"text":"email",txt:"",subj:"",miss:[]};else S.dock.min=false;renderDock(true)}
-function dockApply(){const D=S.dock,c=cand(D.cid);if(!D.k){D.miss=[];return}if(D.k.startsWith("jd:")){const jd=JD.find(x=>x.k===D.k.slice(3));const m=jd&&jdMsg(c,jd,D.lang,D.mode);if(m){D.txt=m.t;D.subj=m.s;D.miss=[];D.dirty=false}return}const F=dockFill(c,D.k,D.lang);const x=D.mode==="text"?F.t:F.b;D.txt=x.out;D.subj=F.s.out;D.miss=[...new Set([...x.miss,...(D.mode==="email"?F.s.miss:[])])];if(JD_ADD.includes(D.k))D.txt=jdIns(D.txt,c,D.lang,D.mode);D.dirty=false}
+function dockApply(){const D=S.dock,c=cand(D.cid);if(!D.k){D.miss=[];return}if(D.k.startsWith("jd:")){const jd=JD.find(x=>x.k===D.k.slice(3));const m=jd&&jdMsg(c,jd,D.lang,D.mode);if(m){D.txt=m.t;D.subj=m.s;D.miss=[];D.dirty=false}return}const F=dockFill(c,D.k,D.lang);const x=D.mode==="text"?F.t:F.b;D.txt=x.out;D.subj=F.s.out;D.miss=[...new Set([...x.miss,...(D.mode==="email"?F.s.miss:[])])];if(JD_ADD.includes(D.k))D.txt=jdIns(D.txt,c,D.lang,D.mode);if(D.mode==="email")D.txt=noSig(D.txt);D.dirty=false}
 function renderDock(scroll){const el=$("#dock");if(!el)return;const D=S.dock;const c=D&&cand(D.cid);if(!c){el.innerHTML="";return}
  const ta=$("#dkT"),sj=$("#dkS"),act=document.activeElement,foc=act&&act.id,sel=ta&&foc==="dkT"?[ta.selectionStart,ta.selectionEnd]:null;
  const bodyEl=$("#dock .dkb"),atBottom=!bodyEl||bodyEl.scrollHeight-bodyEl.scrollTop-bodyEl.clientHeight<40;
@@ -2045,10 +1991,10 @@ function jdRow(c){const d=jdFor(c);if(!d)return `<span class="why">None for this
 function jdMsg(c,d,lang,mode){const f=(c.name||"").split(" ")[0]||"",u=jdUrl(d),es=lang==="es";
  if(mode==="text")return{s:"",t:es?`Hola ${f}, soy ${SENDER} de Vista Markets. Aquí está la descripción del puesto de ${d.title} (en inglés) para que sepa cómo es el trabajo antes de hablar: ${u}`:`Hi ${f}, this is ${SENDER} from Vista Markets. Here's the job description for ${d.title} so you know what the job looks like before we talk: ${u}`};
  return{s:es?`Descripción del puesto: ${d.title} · Vista Markets`:`Job description: ${d.title} · Vista Markets`,
-  t:es?`Hola ${f},\n\nGracias por su interés en Vista Markets. Aquí está la descripción del puesto de ${d.title} (en inglés), para que sepa cómo es el trabajo día a día:\n${u}\n\nSi tiene preguntas, llámeme o mándeme un mensaje al ${SENDER_PH}.\n\nGracias,\n${SENDER}\nOficina de contratación de Vista Markets`
-   :`Hi ${f},\n\nThanks for your interest in Vista Markets. Here's the job description for ${d.title}, so you know what the job looks like day to day:\n${u}\n\nIf you have any questions, call or text me at ${SENDER_PH}.\n\nThank you,\n${SENDER}\nVista Markets hiring office`}}
+  t:es?`Hola ${f},\n\nGracias por su interés en Vista Markets. Aquí está la descripción del puesto de ${d.title} (en inglés), para que sepa cómo es el trabajo día a día:\n${u}\n\nSi tiene preguntas, llámeme o mándeme un mensaje al ${SENDER_PH}.\n\nGracias,`
+   :`Hi ${f},\n\nThanks for your interest in Vista Markets. Here's the job description for ${d.title}, so you know what the job looks like day to day:\n${u}\n\nIf you have any questions, call or text me at ${SENDER_PH}.\n\nThank you,`}}
 const JD_ADD=["screen","iv","offer","pioneer"];
-function jdIns(txt,c,lang,mode){const tl=jdTail(c,lang,mode);if(!tl||txt.indexOf(JD_BASE)>=0)return txt;if(mode!=="email"){const i=Math.max(txt.lastIndexOf(" – "),txt.lastIndexOf(" - "));return i>=0&&txt.length-i<40?txt.slice(0,i)+tl+txt.slice(i):txt+tl}const mm=[...txt.matchAll(/\n\n(?=(Thank you|Thanks|Talk soon|Welcome aboard|Gracias|Saludos|Hasta pronto|Bienvenid|Best|Atentamente)[^\n]{0,20}\n)/gi)];const m=mm.length?mm[mm.length-1].index:-1;return m>=0?txt.slice(0,m)+tl+txt.slice(m):txt+tl}
+function jdIns(txt,c,lang,mode){const tl=jdTail(c,lang,mode);if(!tl||txt.indexOf(JD_BASE)>=0)return txt;if(mode!=="email"){const i=Math.max(txt.lastIndexOf(" – "),txt.lastIndexOf(" - "));return i>=0&&txt.length-i<40?txt.slice(0,i)+tl+txt.slice(i):txt+tl}const mm=[...txt.matchAll(/\n\n(?=(Thank you|Thanks|Talk soon|Welcome aboard|We're glad|We're excited|Gracias|Saludos|Hasta pronto|Bienvenid|¡Bienvenid|¡Nos da|Le deseamos|See you|Nos vemos|Best|Atentamente)[^\n]{0,60}(?:\n|\s*$))/gi)];const m=mm.length?mm[mm.length-1].index:-1;return m>=0?txt.slice(0,m)+tl+txt.slice(m):txt+tl}
 function jdTail(c,lang,mode){const d=jdFor(c);if(!d)return "";const u=jdUrl(d),es=lang==="es";return mode==="text"?(es?` Descripción del puesto: ${u}`:` Job description: ${u}`):(es?`\n\nCómo es el trabajo (descripción en inglés):\n${u}`:`\n\nWhat the job looks like:\n${u}`)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.jdlist){jdListModal();return}
@@ -2062,6 +2008,11 @@ function storeOpts(c){return `<option value="" ${c.store?"":"selected"}>Not set$
 document.addEventListener("change",async e=>{const t=e.target;if(!t.dataset||!t.dataset.cstore)return;const c=cand(t.dataset.cstore);if(!c)return;const v=t.value;const was=c.store||"";if(v===was)return;
  c.store=v||undefined;if(!v)delete c.store;const ok=PVX.raw&&PVX.raw[c.id]?await W(c.id,{store:v},v?"Store set to "+v+(was?" (was "+was+")":""):"Store cleared"):true;
  toast(ok?(v?"Store: "+v:"Store cleared"):"Couldn't save");render()});
+
+
+/* ---------- no name/Vista Markets sign-off in emails (Outlook adds the signature) ---------- */
+const SIG_RX=/(?:\n[ \t]*(?:\{sender_name\}|\{sender\}|Miguel Pi[ñn]a|Vista Markets(?: hiring office)?|Oficina de contrataci[óo]n(?:,| de) Vista Markets|\(?915\)?[ .-]?538[ .-]?8942|\{sender_phone\})[ \t]*)+\s*$/i;
+function noSig(b){return String(b==null?"":b).replace(SIG_RX,"")}
 
 render();pvBoot();
 </script>
