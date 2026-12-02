@@ -2140,5 +2140,27 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
  setTimeout(async()=>{close();const note=(M.who==="store"?"Store message sent: ":"Message sent: ")+lbl+" ("+kind+")";
   if(PVX.raw&&PVX.raw[c.id])await W(c.id,{},note);else c.notes.unshift({who:"Office",when:"Just now",t:note});toast((kind==="text"?"Text":"Email")+" opened · saved to "+c.name.split(" ")[0]+"'s timeline");render()},400)});
 
+
+/* ---------- one department list for Applied for and Considering for, plus Other (type it) ---------- */
+const POS_GROUPS=[["Front End",["Cashier","Head Cashier"]],["Grocery",["Stocker","Pricing","Receiving"]],["Produce",["Produce"]],["Meat Market",["Meat Market"]],["Deli & Kitchen",["Hot Deli","Cold Deli","Cook / Commissary"]],["Bakery",["Bakery","Cakes","Tortilleria"]],["Maintenance",["Maintenance","Janitorial"]],["Office",["Office"]],["Management",["Department Supervisor","Assistant Manager","Store Manager"]],["General",["Open to anything"]]];
+const POS_ALL=POS_GROUPS.flatMap(g=>g[1]);
+function posGroupsHtml(cur,pre){return POS_GROUPS.map(([g,L])=>`<optgroup label="${esc(g)}">${L.map(p=>`<option value="${esc(pre+p)}" ${p===cur?"selected":""}>${esc(p)}</option>`).join("")}</optgroup>`).join("")}
+function posAppOpts(c){const cur=c.position||"Open to anything";const extra=POS_ALL.includes(cur)?"":`<optgroup label="Typed in or from their application"><option value="${esc(cur)}" selected>${esc(cur)}</option></optgroup>`;
+ return extra+posGroupsHtml(cur,"")+`<option value="__other">Other (type it)…</option>`}
+function considerOpts(c){const open=S.jobs.filter(j=>j.open||j.id===c.job);const by={};open.forEach(j=>{(by[j.store]=by[j.store]||[]).push(j)});const cur=!c.job?(c.hireFor||""):"";
+ const extra=cur&&!POS_ALL.includes(cur)?`<optgroup label="Typed in"><option value="pos:${esc(cur)}" selected>${esc(cur)}</option></optgroup>`:"";
+ return `<option value="" ${!c.job&&!cur?"selected":""}>Not decided yet</option>`+extra+posGroupsHtml(cur,"pos:")+
+  (Object.keys(by).length?Object.keys(by).sort().map(st=>`<optgroup label="Open jobs · ${esc(st)}">${by[st].map(j=>`<option value="${j.id}" ${j.id===c.job?"selected":""}>${esc(j.title)} · ${esc(st)}</option>`).join("")}</optgroup>`).join(""):"")+`<option value="__other">Other (type it)…</option>`}
+document.addEventListener("change",e=>{const t=e.target;if(t.value!=="__other"||!(t.dataset.posapp||t.dataset.consider))return;e.stopImmediatePropagation();
+ const app=!!t.dataset.posapp,c=cand(t.dataset.posapp||t.dataset.consider);if(!c)return;const cur=app?(c.position||""):(!c.job?(c.hireFor||""):"");t.value=app?(c.position||"Open to anything"):(c.job||(cur?"pos:"+cur:""));
+ modal(`<h3>${app?"Applied for":"Considering for"} · ${esc(c.name)}</h3><label class="f"><span>Position or department</span><input id="otherIn" value="${esc(POS_ALL.includes(cur)?"":cur)}" placeholder="e.g. Floral, Seafood, Night crew" maxlength="60" autocomplete="off"></label><div class="mb"><button type="button" class="btn" data-close="1">Cancel</button><button type="button" class="btn p" data-othersave="${app?"app":"con"}:${c.id}">Save</button></div>`);
+ setTimeout(()=>{const i=$("#otherIn");if(i)i.focus()},30)},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="otherIn"){e.preventDefault();const b=$("[data-othersave]");if(b)b.click()}});
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-othersave]");if(!b)return;const[kind,cid]=b.dataset.othersave.split(":");const c=cand(cid);const v=($("#otherIn").value||"").trim().replace(/\s+/g," ");
+ if(!v){toast("Type a position first");return}close();
+ if(kind==="app"){c.position=v;if(PVX.raw&&PVX.raw[cid])await W(cid,{position:v},"Applied-for position changed to "+v);toast("Saved: applied for "+v)}
+ else{c.job=null;c.hireFor=v;if(PVX.raw&&PVX.raw[cid])await W(cid,{hireFor:v,noJob:true},"Considering for "+v);toast("Considering for "+v)}
+ render()});
+
 render();pvBoot();
 </script>
