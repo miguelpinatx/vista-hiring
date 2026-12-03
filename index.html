@@ -2481,5 +2481,15 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   else window.open(MAILERS[(S.msg&&S.msg.mailer)||"outlook"].url(si.email,subj,body),"_blank","noopener");
   close();await rpMark(m.L.map(r=>r.c.id),{asked:Date.now()},"Asked "+A.st+" to confirm training");toast("Asked "+A.st+" · marked Asked");return}});
 
+
+/* ---------- the message panel follows the candidate you click (keeps each person's unsent draft) ---------- */
+(function(){const _rd=renderDock;let lastSel=S.sel;S.dkDrafts=S.dkDrafts||{};
+ renderDock=function(scroll){if(S.sel!==lastSel){const prev=lastSel;lastSel=S.sel;
+   if(S.dock&&S.sel&&S.dock.cid===prev&&S.sel!==S.dock.cid&&cand(S.sel)){const D=S.dock;if(D.txt&&D.txt.trim())S.dkDrafts[D.cid]={...D};else delete S.dkDrafts[D.cid];
+    const keep=S.dkDrafts[S.sel];const c=cand(S.sel),okCell=digits(c.phone).length>=10;
+    S.dock=keep?{...keep,min:D.min,sheet:null}:{cid:S.sel,min:D.min,who:"app",lang:c.lang||"en",k:null,mode:D.who==="app"&&D.mode==="email"?(c.email?"email":"text"):(okCell?"text":"email"),txt:"",subj:"",miss:[],mailer:D.mailer||"outlook"};
+    dockSync();return _rd(true)}}
+  return _rd(scroll)}})();
+
 render();pvBoot();
 </script>
