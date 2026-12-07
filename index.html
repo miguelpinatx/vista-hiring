@@ -1249,6 +1249,7 @@ async function pvBoot(silent){
    else if(sh.length)o.stage="store";
    else if(st==="screen"){o.stage="screen";o.dec="interested"}
    if(o.stage==="screen"&&c.pvStage==="review")o.stage="review";if(["screen","review"].includes(o.stage))o.dec=c.decision||"interested";if(c.pvStage==="onboard"&&o.stage==="hired"&&!rq)o.stage="onboard";if(o.stage==="out"&&c.decision)o.dec=c.decision;
+   if(c.stageLock&&(c.stageLock.stage||c.stageLock.live)&&!["out","future"].includes(o.stage)){const L=c.stageLock,tm=x=>pvMs(x)||0;const storeAt=Math.max(rq?Math.max(tm(rq.updated_at),tm(rq.confirmed_at),tm(rq.ready_at),tm(rq.created_at)):0,...sh.map(x=>Math.max(tm(x.claimed_at),tm(x.shared_at))),ivp?tm(ivp.created_at):0,iv?tm(iv.created_at):0);const want=L.stage||({new:"new",screen:c.pvStage==="review"?"review":"screen",interview:"interview",offer:"offer",hired:c.pvStage==="onboard"?"onboard":(["starting","hired"].includes(o.stage)?o.stage:"hired"),declined:"out",future:"future"})[L.live];if(want&&L.at>=storeAt){o.stage=want;if(["review","screen"].includes(want))o.dec=c.decision||"interested";if(want==="new")o.dec=null;if(want==="onboard")o.onb={tt:false,...(c.onb||{}),fh:!!c.fhHave,tabc:!!c.tabcHave}}}
    if(["offer","onboard"].includes(o.stage)&&!o.offer)o.offer={rate:"",type:o.type,hrs:"",ans:"Waiting"};
    if(o.stage==="onboard")o.onb={tt:false,...(c.onb||{}),fh:!!c.fhHave,tabc:!!c.tabcHave};
    return o});
@@ -1270,7 +1271,7 @@ const PVX={raw:{},sh:{},rq:{},iv:{},si:{},settings:{}};
 const ME=()=>(S.meName||S.meEmail||"Miguel");
 const isoNow=()=>new Date().toISOString();
 function nid(){return "n"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
-function stg(id,ns){const r=PVX.raw[id]||{};return{stage:ns,history:[...(r.history||[]),{stage:ns,at:Date.now()}]}}
+function stg(id,ns){const r=PVX.raw[id]||{};return{stage:ns,history:[...(r.history||[]),{stage:ns,at:Date.now()}],stageLock:{live:ns,at:Date.now()}}}
 let SAVING=0;function busy(n){SAVING+=n;const el=document.getElementById("pvCount");if(el)el.dataset.saving=SAVING>0?"1":""}
 async function W(id,ch,note){const r=PVX.raw[id];if(!r){console.warn("no raw",id);return false}
  const now=Date.now();const next={...r,...ch,updatedAt:now};
@@ -2236,7 +2237,7 @@ function jumpModal(cid,k){const c=cand(cid);if(!c)return;const fwd=STAGES.findIn
 document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.jump){const[cid,k]=d.jump.split(":");jumpModal(cid,k);return}
  if(d.jumpyes){const[cid,k]=d.jumpyes.split(":");const c=cand(cid),J=JUMP[k];if(!c||!J)return;close();
-  const ch={...stg(cid,J.st),...J.ch};const st=c.store||storeOf(c)||"";if(["interview","offer","onboard","starting"].includes(k)&&st)ch.store=st;if(k==="offer")ch.offerResponse=(c.offer&&c.offer.ans)||"Waiting";if(["onboard","starting"].includes(k)){const r=(PVX.raw||{})[cid]||{};if(!r.offerResponse||r.offerResponse==="Waiting")ch.offerResponse="Accepted"}
+  const ch={...stg(cid,J.st),...J.ch,stageLock:{stage:k,at:Date.now(),by:ME()}};const st=c.store||storeOf(c)||"";if(["interview","offer","onboard","starting"].includes(k)&&st)ch.store=st;if(k==="offer")ch.offerResponse=(c.offer&&c.offer.ans)||"Waiting";if(["onboard","starting"].includes(k)){const r=(PVX.raw||{})[cid]||{};if(!r.offerResponse||r.offerResponse==="Waiting")ch.offerResponse="Accepted"}
   c.stage=k==="starting"?"hired":k;if(["review","screen"].includes(k))c.dec="interested";if(k==="new")c.dec=null;if(st&&ch.store)c.store=st;
   if(k==="offer")c.offer=c.offer&&c.offer.ans?c.offer:{rate:"",type:c.type==="Either"?"":c.type,hrs:"",ans:"Waiting"};
   if(k==="onboard")c.onb=c.onb||{tt:false};S.keep=c.id;S.sel=c.id;render();
