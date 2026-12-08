@@ -33,12 +33,13 @@ begin
   if dept = '' then raise exception 'Pick a department'; end if;
   if jsonb_array_length(dys) > 7 then dys := '[]'::jsonb; end if;
   if (select count(*) from public.candidates where data->>'source' = 'eastlake'
-        and (data->>'createdAt')::bigint > ms - 3600000) >= 60 then
+        and coalesce(case when data->>'createdAt' ~ '^\d+$' then (data->>'createdAt')::bigint end, 0) > ms - 3600000) >= 60 then
     raise exception 'Too many applications right now. Try again in an hour.';
   end if;
   -- same phone in the last 7 days: keep the first one
   select id into dup from public.candidates where data->>'source' = 'eastlake'
-    and data->>'phone' = ph and (data->>'createdAt')::bigint > ms - 7*86400000 limit 1;
+    and data->>'phone' = ph
+    and coalesce(case when data->>'createdAt' ~ '^\d+$' then (data->>'createdAt')::bigint end, 0) > ms - 7*86400000 limit 1;
   if dup is not null then return dup; end if;
 
   summary := 'Eastlake link: ' ||
