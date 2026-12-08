@@ -2545,5 +2545,32 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-flag
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="flgN"){const b=document.querySelector("[data-flgsave]");if(b){e.preventDefault();b.click()}}});
 (function(){const st=document.createElement("style");st.textContent=`.flgi{margin-right:4px}.ci small.flgn{color:#b4531a;font-weight:600}.chip.flgc{border-color:#f2b48a}.chip.flgc.on{background:#fdf0e6;color:#b4531a;border-color:#e8772e}.btn.flgb.on{background:#fdf0e6;border-color:#e8772e;color:#b4531a}.flgbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fdf0e6;border:1px solid #f2b48a;border-radius:10px;padding:10px 14px;margin:0 0 12px}.flgbar b{color:#b4531a}.flgppl{display:flex;gap:4px;flex-wrap:wrap}`;document.head.appendChild(st)})();
 
+/* ---------- bulk select: not moving forward ---------- */
+S.bset=S.bset||new Set();
+function bulkDecor(){const ls=document.querySelector(".rv>.ls");if(!ls||S.view!=="cands")return;const lsb=ls.querySelector(".lsb");if(!lsb)return;
+ const vis=[...lsb.querySelectorAll(".ci[data-sel]")].map(b=>b.dataset.sel);[...S.bset].forEach(id=>{if(!cand(id))S.bset.delete(id)});
+ const bar=document.createElement("div");bar.className="bkbar"+(S.bsel?" on":"");
+ if(!S.bsel)bar.innerHTML=`<button type="button" class="btn sm" data-bsel="1">☑ Select several</button>`;
+ else{const n=S.bset.size,all=vis.length&&vis.every(id=>S.bset.has(id));
+  bar.innerHTML=`<b>${n} selected</b><button type="button" class="btn link sm" data-ball="1">${all?"Clear all":"Select all "+vis.length}</button><span class="sp"></span><button type="button" class="btn sm nofit" data-bout="1" ${n?"":"disabled"}>✗ Not moving forward</button><button type="button" class="btn sm" data-bsel="0">Cancel</button>`;
+  lsb.querySelectorAll(".ci[data-sel]").forEach(b=>{const on=S.bset.has(b.dataset.sel);b.classList.toggle("bk",true);b.classList.toggle("bkon",on);b.insertAdjacentHTML("afterbegin",`<span class="bkx" aria-hidden="true">${on?"✓":""}</span>`);b.setAttribute("aria-pressed",on)})}
+ ls.insertBefore(bar,lsb)}
+(function(){const _r=render;render=function(){const x=_r.apply(this,arguments);try{bulkDecor()}catch(e){console.error(e)}if(typeof fitList==="function")fitList();return x}})();
+function bulkModal(){const L=[...S.bset].map(cand).filter(Boolean);if(!L.length)return;const shared=L.filter(c=>["store","interview","hirereq"].includes(c.stage)&&c.store);
+ modal(`<h3>Mark ${L.length} ${L.length===1?"person":"people"} not moving forward?</h3><div class="bklist">${L.map(c=>`<div><b>${esc(c.name)}</b> <span class="why">${esc(({new:"New",review:"Reviewing",screen:"Screening",store:"At store",interview:"Interview",hirereq:"Store wants to hire",offer:"Offer",onboard:"Onboarding",ready:"Ready to schedule",starting:"Starting",hired:"Hired",future:"Future pool",out:"Not a fit"})[c.stage]||c.stage)}${c.store?" · "+esc(c.store):""}</span></div>`).join("")}</div>
+ ${shared.length?`<p class="why">${shared.length} ${shared.length===1?"is":"are"} with a store. The store's request or interview gets canceled too.</p>`:""}<p class="why">No message goes out. To send a decline, open the person and use Templates → Not moving forward.</p>
+ <div class="mb"><button type="button" class="btn" data-close="1">Cancel</button><button type="button" class="btn bkgo" data-boutyes="1">✗ Mark ${L.length} not moving forward</button></div>`)}
+document.addEventListener("click",async e=>{
+ if(S.bsel&&S.view==="cands"){const ci=e.target.closest(".lsb .ci[data-sel]");if(ci){e.preventDefault();e.stopImmediatePropagation();const id=ci.dataset.sel;S.bset.has(id)?S.bset.delete(id):S.bset.add(id);render();return}}
+ const b=e.target.closest("[data-bsel],[data-ball],[data-bout],[data-boutyes]");if(!b)return;const d=b.dataset;e.stopImmediatePropagation();
+ if(d.bsel!==undefined){S.bsel=d.bsel==="1";S.bset.clear();render();return}
+ if(d.ball){const vis=[...document.querySelectorAll(".lsb .ci[data-sel]")].map(x=>x.dataset.sel);const all=vis.every(id=>S.bset.has(id));vis.forEach(id=>all?S.bset.delete(id):S.bset.add(id));render();return}
+ if(d.bout)return bulkModal();
+ if(d.boutyes){const ids=[...S.bset];b.disabled=true;b.textContent="Saving…";let ok=0,bad=0;
+  for(const id of ids){const c=cand(id);if(!c)continue;try{if(PVX.raw&&PVX.raw[id]){if(["store","interview","hirereq"].includes(c.stage)&&c.store)await cancelStoreWork(id,c.store,"Office: not moving forward");const r=await W(id,{...stg(id,"declined"),closeReason:"Not moving forward"},"Not moving forward");r===false?bad++:ok++}else{c.stage="out";log(c,"Not moving forward");ok++}}catch(err){console.error(err);bad++}}
+  close();S.bset.clear();S.bsel=false;toast(`${ok} marked not moving forward${bad?" · "+bad+" didn't save, try again":""}`);if(typeof pvBoot==="function"&&PVX.raw&&Object.keys(PVX.raw).length)await pvBoot(true);render();return}
+},true);
+(function(){const st=document.createElement("style");st.textContent=`.bkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line,#e5e7eb);background:#fafaf8}.bkbar.on{background:#fdf0e6;position:sticky;top:0;z-index:3}.bkbar .sp{flex:1}.ci.bk{position:relative;padding-left:40px!important}.bkx{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;border:2px solid #9ca3af;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:#fff}.ci.bkon{background:#fdf0e6!important}.ci.bkon .bkx{background:#e8772e;border-color:#e8772e}.btn.bkgo{background:#b4531a;border-color:#b4531a;color:#fff}.btn.bkgo:hover{background:#9a4515}.bklist{max-height:260px;overflow:auto;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;margin:8px 0;display:grid;gap:4px}`;document.head.appendChild(st)})();
+
 render();pvBoot();
 </script>
